@@ -11,8 +11,6 @@ import shutil
 import threading
 import time
 
-from winpty import PtyProcess
-
 from .environments import list_wsl_distros, pick_distro
 
 log = logging.getLogger("ptsim.term")
@@ -23,6 +21,8 @@ class WinPty:
     """Thin wrapper around pywinpty's ConPTY process."""
 
     def __init__(self, argv: list[str], rows: int, cols: int):
+        from winpty import PtyProcess
+
         self.p = PtyProcess.spawn(argv, dimensions=(rows, cols))
 
     def read(self) -> str:

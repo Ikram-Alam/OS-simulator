@@ -51,5 +51,6 @@ The target PC needs Python 3.10+ and Ubuntu WSL (not bundled). The first launch 
 ## Troubleshooting
 
 - **Ubuntu button disabled**: Check WSL with `wsl -l -q` and `wsl -d Ubuntu-24.04 -e python3 --version` (or set `PTSIM_WSL_DISTRO=<DistroName>`).
+- **Built-in terminals unavailable**: If Windows Application Control blocks pywinpty's native DLL, the simulator can still run, but its PowerShell and Ubuntu terminal panes cannot open. Use an environment where the dependency is approved.
 - **Port 8765 busy**: Close any other running simulator instance, or set `PTSIM_PORT`.
 - **Stuck worker processes**: Run `wsl pkill -f agent.py` or end them in Task Manager.
